@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "ExpenseTracker": "expensetracker-cf8f7",
+    "default": "expensetracker-cf8f7"
+  },
+  "targets": {},
+  "etags": {}
+}

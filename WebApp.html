@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Expense Tracker</title>
+  <style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 80%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 14px;
+}
+
+input, select, button {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+button {
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+#expenses-list {
+  margin-top: 20px;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.expense-item span {
+  font-size: 16px;
+}
+
+#limit-alert {
+  color: red;
+  display: none;
+  font-weight: bold;
+}
+
+#total-expense {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.alert {
+  color: red;
+  font-size: 14px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Expense Tracker</h1>
+
+    <!-- Expense Form -->
+    <form id="expense-form">
+      <label for="amount">Amount (₱):</label>
+      <input type="number" id="amount" min="1" required>
+
+      <label for="category">Category:</label>
+      <select id="category">
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Utilities">Utilities</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <label for="description">Description (optional):</label>
+      <input type="text" id="description">
+
+      <button type="submit">Add Expense</button>
+    </form>
+
+    <!-- Expense Filter and Search -->
+    <div>
+      <label for="category-filter">Filter by Category:</label>
+      <select id="category-filter">
+        <option value="all">All</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Utilities">Utilities</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <label for="search">Search Expenses:</label>
+      <input type="text" id="search" placeholder="Search by description">
+    </div>
+
+
+    <div id="expenses-list">
+      <p>No expenses logged yet.</p>
+    </div>
+
+    <h3>Total Spending: <span id="total-expense">0.00</span></h3>
+    <p id="limit-alert" class="alert">You have exceeded your spending limit!</p>
+
+    <div>
+      <label for="expense-limit">Set Spending Limit (₱):</label>
+      <input type="number" id="expense-limit" value="100" min=1>
+    </div>
+  </div>
+
+
+
+  <script src="javascript.js"></script>
+  <script src="server.js"></script>
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+  
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyCzHACWHRPkEgYhuNMq89Nxq5nwQWJFR2U",
+      authDomain: "expensetracker-cf8f7.firebaseapp.com",
+      projectId: "expensetracker-cf8f7",
+      storageBucket: "expensetracker-cf8f7.firebasestorage.app",
+      messagingSenderId: "768530836459",
+      appId: "1:768530836459:web:64623a7e177e815f3187ae",
+      measurementId: "G-K7XB0E5WS0"
+    };
+  
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
+</body>
+</html>
